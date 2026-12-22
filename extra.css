@@ -1,0 +1,118 @@
+.lab {
+  position: absolute;
+  top: 118px;
+  left: var(--p);
+  font-size: 16px;
+}
+.atelier,
+.garage {
+  background: #191b1e;
+}
+.work {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 4vw;
+  align-items: center;
+}
+.stage {
+  background: radial-gradient(
+    ellipse at 50% 62%,
+    #555b62,
+    #24272b 54%,
+    #121315
+  );
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.stage:before {
+  content: "";
+  position: absolute;
+  inset: 61% 14% 12%;
+  background: radial-gradient(ellipse, #000c, transparent 70%);
+}
+canvas {
+  width: 100%;
+  display: block;
+  position: relative;
+  aspect-ratio: 1.72;
+  touch-action: pan-y;
+  cursor: grab;
+}
+center {
+  position: relative;
+  font-size: 13px;
+  padding: 12px;
+  color: #ccc;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+.tools button {
+  padding: 10px 15px;
+  border-radius: 32px;
+  border: 1px solid #fff4;
+  font-size: 14px;
+}
+.tools button[aria-pressed="true"] {
+  background: var(--a);
+  color: black;
+}
+.tools .swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 100%;
+}
+.swatch[aria-pressed="true"] {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.line {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  gap: 10px;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  padding: 22px 0;
+  border-top: 1px solid #ffffff30;
+}
+.garage p {
+  margin: 18px 0;
+}
+.garage select,
+.work select {
+  background: #101113;
+}
+.garage .tools {
+  margin-bottom: 36px;
+}
+@media (max-width: 850px) {
+  .work {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .lab {
+    top: 98px;
+    font-size: 14px;
+  }
+  .line {
+    grid-template-columns: 1fr 1fr;
+    font-size: 13px;
+  }
+  .line span:nth-child(even) {
+    text-align: right;
+  }
+  .hero .idx {
+    gap: 4px;
+  }
+  .tools button {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  .stage canvas {
+    aspect-ratio: 1.48;
+  }
+}
